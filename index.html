@@ -159,13 +159,13 @@ footer .logo img{height:22px}
 html.has-cur,html.has-cur *{cursor:none!important}
 .cur{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:80;opacity:0;transition:opacity .35s ease}
 .cur.show{opacity:1}
-.cur-dot{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;background:rgba(214,168,71,.2);border:1px solid rgba(214,168,71,.6);box-shadow:0 0 14px rgba(214,168,71,.18);animation:curpulse 2.4s ease-in-out infinite;transition:width .3s ease,height .3s ease,left .3s ease,top .3s ease,background .3s ease}
-.cur.link .cur-dot{left:-20px;top:-20px;width:40px;height:40px;background:rgba(214,168,71,.12)}
+.cur-dot{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;background:rgba(214,168,71,.28);animation:curpulse 2.4s ease-in-out infinite;transition:width .3s ease,height .3s ease,left .3s ease,top .3s ease,background .3s ease}
+.cur.link .cur-dot{left:-20px;top:-20px;width:40px;height:40px;background:rgba(214,168,71,.18)}
 .cur.down .cur-dot{transform:scale(.8)}
-@keyframes curpulse{0%,100%{transform:scale(.88);opacity:.85}50%{transform:scale(1.12);opacity:1}}
+@keyframes curpulse{0%,100%{transform:scale(1.12);opacity:1}50%{transform:scale(.88);opacity:.85}}
 .ripple{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:79}
-.ripple i{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;border:1px solid rgba(157,215,184,.55);animation:ripple 2.2s cubic-bezier(.2,.6,.3,1) forwards}
-@keyframes ripple{0%{transform:scale(1);opacity:.6}100%{transform:scale(4.2);opacity:0}}
+.ripple i{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;border:1px solid rgba(214,168,71,.55);animation:ripple 2.2s cubic-bezier(.2,.6,.3,1) forwards}
+@keyframes ripple{0%{transform:scale(1.12);opacity:.6}100%{transform:scale(4.2);opacity:0}}
 @media (prefers-reduced-motion:reduce){.cur-dot{animation:none}.ripple{display:none}}
 </style>
 </head>
@@ -176,7 +176,7 @@ html.has-cur,html.has-cur *{cursor:none!important}
 <ul>
 <li><a href="#does">What ÆVI does</a></li>
 <li><a href="#beliefs">Beliefs</a></li>
-<li><a href="#work">Past work</a></li>
+<li><a href="#work">Work</a></li>
 <li><a class="navcta" href="#contact">Start a conversation</a></li>
 </ul>
 </nav>
@@ -228,7 +228,7 @@ html.has-cur,html.has-cur *{cursor:none!important}
 
 <section class="sec" id="work" data-ch="l">
 <div class="inner"><div class="content">
-<h2>Past work</h2>
+<h2>Work</h2>
 <article class="proj">
 <h3>Water Wars (how to avoid)</h3><div class="role">Strategy and initiative design lead</div>
 <p>An initiative bringing tribal, agricultural, civic and scientific interests in the Nooksack watershed into relationship through storytelling, gatherings and shared work, proudly affiliated with the Whatcom Community Foundation. Ethan leads strategy and initiative design alongside a wider team, which is designing a proposed series of watershed-wide gatherings that would work toward a community-authored plan.</p>
