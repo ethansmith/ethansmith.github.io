@@ -155,17 +155,17 @@ footer sup a{color:var(--blue)}footer .tbc{text-decoration-color:var(--rust)}
 .logo img{height:34px;width:auto;display:block}
 footer .logo img{height:22px}
 
-/* Custom cursor: translucent pulsing circle with a ripple each beat (fine pointers only) */
+/* Custom cursor: translucent, gently pulsing circle; a ripple on each click (fine pointers only) */
 html.has-cur,html.has-cur *{cursor:none!important}
 .cur{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:80;opacity:0;transition:opacity .35s ease}
 .cur.show{opacity:1}
-.cur-dot{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;background:rgba(214,168,71,.28);animation:curpulse 2.4s ease-in-out infinite;transition:width .3s ease,height .3s ease,left .3s ease,top .3s ease,background .3s ease}
+.cur-dot{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;background:rgba(214,168,71,.28);animation:curpulse 2.8s cubic-bezier(.37,0,.63,1) infinite;transition:width .3s ease,height .3s ease,left .3s ease,top .3s ease,background .3s ease}
 .cur.link .cur-dot{left:-20px;top:-20px;width:40px;height:40px;background:rgba(214,168,71,.18)}
 .cur.down .cur-dot{transform:scale(.8)}
-@keyframes curpulse{0%,100%{transform:scale(1.12);opacity:1}50%{transform:scale(.88);opacity:.85}}
+@keyframes curpulse{0%,100%{transform:scale(1.07);opacity:1}50%{transform:scale(.93);opacity:.88}}
 .ripple{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:79}
 .ripple i{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;border:1px solid rgba(214,168,71,.55);animation:ripple 2.2s cubic-bezier(.2,.6,.3,1) forwards}
-@keyframes ripple{0%{transform:scale(1.12);opacity:.6}100%{transform:scale(4.2);opacity:0}}
+@keyframes ripple{0%{transform:scale(1);opacity:.6}100%{transform:scale(4.2);opacity:0}}
 @media (prefers-reduced-motion:reduce){.cur-dot{animation:none}.ripple{display:none}}
 </style>
 </head>
@@ -380,14 +380,13 @@ window.addEventListener('load',refresh);
     var t=e.target&&e.target.closest?e.target.closest('a,button,[role=button]'):null;c.classList.toggle('link',!!t)},{passive:true});
   document.addEventListener('pointerleave',function(){c.classList.remove('show')});
   addEventListener('blur',function(){c.classList.remove('show')});
-  addEventListener('pointerdown',function(){c.classList.add('down')});
-  addEventListener('pointerup',function(){c.classList.remove('down')});
-  d.addEventListener('animationiteration',function(){
-    if(still.matches||!c.classList.contains('show'))return;
+  addEventListener('pointerdown',function(e){c.classList.add('down');
+    if(still.matches||(e.pointerType&&e.pointerType!=='mouse'))return;
     var r=document.createElement('div');r.className='ripple';r.setAttribute('aria-hidden','true');
-    r.style.transform='translate3d('+cx+'px,'+cy+'px,0)';var i=document.createElement('i');r.appendChild(i);
+    r.style.transform='translate3d('+e.clientX+'px,'+e.clientY+'px,0)';var i=document.createElement('i');r.appendChild(i);
     document.body.appendChild(r);i.addEventListener('animationend',function(){r.remove()});
   });
+  addEventListener('pointerup',function(){c.classList.remove('down')});
   requestAnimationFrame(loop);
 })();
 </script>
