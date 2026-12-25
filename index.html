@@ -154,6 +154,19 @@ footer sup a{color:var(--blue)}footer .tbc{text-decoration-color:var(--rust)}
 .logo{display:inline-flex;align-items:center;line-height:0}
 .logo img{height:34px;width:auto;display:block}
 footer .logo img{height:22px}
+
+/* Custom cursor: translucent pulsing circle with a ripple each beat (fine pointers only) */
+html.has-cur,html.has-cur *{cursor:none!important}
+.cur{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:80;opacity:0;transition:opacity .35s ease}
+.cur.show{opacity:1}
+.cur-dot{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;background:rgba(214,168,71,.2);border:1px solid rgba(214,168,71,.6);box-shadow:0 0 14px rgba(214,168,71,.18);animation:curpulse 2.4s ease-in-out infinite;transition:width .3s ease,height .3s ease,left .3s ease,top .3s ease,background .3s ease}
+.cur.link .cur-dot{left:-20px;top:-20px;width:40px;height:40px;background:rgba(214,168,71,.12)}
+.cur.down .cur-dot{transform:scale(.8)}
+@keyframes curpulse{0%,100%{transform:scale(.88);opacity:.85}50%{transform:scale(1.12);opacity:1}}
+.ripple{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:79}
+.ripple i{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;border:1px solid rgba(157,215,184,.55);animation:ripple 2.2s cubic-bezier(.2,.6,.3,1) forwards}
+@keyframes ripple{0%{transform:scale(1);opacity:.6}100%{transform:scale(4.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.cur-dot{animation:none}.ripple{display:none}}
 </style>
 </head>
 <body>
@@ -352,6 +365,31 @@ ro.observe(document.body);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refresh);
 window.addEventListener('load',refresh);
 }
+</script>
+<script>
+(function(){
+  if(!matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  var still=matchMedia('(prefers-reduced-motion:reduce)');
+  var c=document.createElement('div');c.className='cur';c.setAttribute('aria-hidden','true');
+  var d=document.createElement('span');d.className='cur-dot';c.appendChild(d);
+  document.body.appendChild(c);document.documentElement.classList.add('has-cur');
+  var x=-100,y=-100,cx=-100,cy=-100,seen=false;
+  function place(){c.style.transform='translate3d('+cx+'px,'+cy+'px,0)'}
+  function loop(){cx+=(x-cx)*.35;cy+=(y-cy)*.35;place();requestAnimationFrame(loop)}
+  addEventListener('pointermove',function(e){if(e.pointerType&&e.pointerType!=='mouse'){return}x=e.clientX;y=e.clientY;if(!seen){cx=x;cy=y;seen=true}c.classList.add('show');
+    var t=e.target&&e.target.closest?e.target.closest('a,button,[role=button]'):null;c.classList.toggle('link',!!t)},{passive:true});
+  document.addEventListener('pointerleave',function(){c.classList.remove('show')});
+  addEventListener('blur',function(){c.classList.remove('show')});
+  addEventListener('pointerdown',function(){c.classList.add('down')});
+  addEventListener('pointerup',function(){c.classList.remove('down')});
+  d.addEventListener('animationiteration',function(){
+    if(still.matches||!c.classList.contains('show'))return;
+    var r=document.createElement('div');r.className='ripple';r.setAttribute('aria-hidden','true');
+    r.style.transform='translate3d('+cx+'px,'+cy+'px,0)';var i=document.createElement('i');r.appendChild(i);
+    document.body.appendChild(r);i.addEventListener('animationend',function(){r.remove()});
+  });
+  requestAnimationFrame(loop);
+})();
 </script>
 </body>
 </html>
