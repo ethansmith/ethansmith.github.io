@@ -167,6 +167,10 @@ html.has-cur,html.has-cur *{cursor:none!important}
 .ripple i{position:absolute;left:-12px;top:-12px;width:24px;height:24px;border-radius:50%;border:1px solid rgba(214,168,71,.55);animation:ripple 2.2s cubic-bezier(.2,.6,.3,1) forwards}
 @keyframes ripple{0%{transform:scale(1);opacity:.6}100%{transform:scale(4.2);opacity:0}}
 @media (prefers-reduced-motion:reduce){.cur-dot{animation:none}.ripple{display:none}}
+
+/* Hide the nav's Start a conversation while a page button with the same label is on screen */
+nav ul .navcta{transition:opacity .35s ease,visibility 0s linear 0s}
+nav ul .navcta.tucked{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility 0s linear .35s}
 </style>
 </head>
 <body>
@@ -388,6 +392,19 @@ window.addEventListener('load',refresh);
   });
   addEventListener('pointerup',function(){c.classList.remove('down')});
   requestAnimationFrame(loop);
+})();
+</script>
+<script>
+(function(){
+  var nav=document.querySelector('nav .navcta');
+  var twins=[].slice.call(document.querySelectorAll('main a.btn')).filter(function(a){return a.textContent.trim()===nav.textContent.trim()});
+  if(!nav||!twins.length||!('IntersectionObserver' in window))return;
+  var seen=new Set();
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting)seen.add(e.target);else seen.delete(e.target)});
+    nav.classList.toggle('tucked',seen.size>0);
+  },{threshold:0});
+  twins.forEach(function(b){io.observe(b)});
 })();
 </script>
 </body>
